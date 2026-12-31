@@ -13,7 +13,7 @@ window.BK_SECTIONS = [
     "kicker": "Charme sem exagero",
     "title": "Naked & Bento",
     "desc": "Tortas naked e bentos divertidos para comemorar sem precisar de uma festa gigante.",
-    "cover": "assets/item-torta-naked-bento.jpg",
+    "cover": "assets/item-naked-bento-flork.jpg",
     "theme": "light"
   },
   {
@@ -148,7 +148,7 @@ window.BK_ITEMS = [
       "#FFF6E9",
       "#7A3B12"
     ],
-    "img": "assets/item-torta-naked-bento.jpg",
+    "img": "assets/item-naked-bento-flork.jpg",
     "sizes": [
       [
         "16 fatias",
