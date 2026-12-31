@@ -22,20 +22,7 @@
     setTimeout(function () { clearInterval(tick); killLoader(); }, 1800);
   }
 
-  /* Lenis + GSAP (opcionais: sem CDN o site funciona igual) */
-  if (!reduced && typeof window.Lenis !== 'undefined') {
-    try {
-      var lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true });
-      var raf = function (t) { lenis.raf(t); requestAnimationFrame(raf); };
-      requestAnimationFrame(raf);
-      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-        a.addEventListener('click', function (e) {
-          var target = document.querySelector(a.getAttribute('href'));
-          if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -130 }); }
-        });
-      });
-    } catch (e) { /* rolagem nativa */ }
-  }
+  /* Rolagem nativa (leve): sem Lenis, que deixava o rolamento pesado */
   if (!reduced && typeof window.gsap !== 'undefined') {
     try {
       window.gsap.from('.hero h1 .line', { y: 70, opacity: 0, duration: 0.9, stagger: 0.13, ease: 'power3.out', delay: 0.55 });
@@ -83,11 +70,18 @@
     var words = manifesto.textContent.trim().split(/\s+/);
     manifesto.innerHTML = words.map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ');
     var spans = manifesto.querySelectorAll('.w');
+    var ticking = false;
     var onScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+      ticking = false;
       var r = manifesto.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
       var progress = Math.min(1, Math.max(0, (window.innerHeight * 0.85 - r.top) / (r.height + window.innerHeight * 0.35)));
       var count = Math.round(progress * spans.length);
       spans.forEach(function (s, i) { s.classList.toggle('on', i < count); });
+      });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
