@@ -21,6 +21,12 @@
         if (p.foto) item.img = p.foto;
         if (p.precoLabel) item.priceLabel = p.precoLabel;
         if (p.preco) item.price = p.preco;
+        if (p.descricao) item.desc = p.descricao;
+        if (p.tamanhos && p.tamanhos.length) item.sizes = p.tamanhos.map(function (t) {
+          return [t[0], 'R$ ' + String(t[1]).replace('.', ',')];
+        });
+        if (p.selos && p.selos.length) item.highlights = p.selos;
+        if (p.nota) item.note = p.nota;
         var card = document.querySelector('[data-id="' + item.id + '"]');
         if (card) {
           var img = card.querySelector('.card-media img');
@@ -33,8 +39,8 @@
         var secId = secoes[norm(p.categoria)] || 'complementos';
         var id = 'gestao-' + norm(p.nome).replace(/[^a-z0-9]+/g, '-');
         var novo = { id: id, name: p.nome, section: secId, price: p.preco || 0,
-          priceLabel: p.precoLabel || '', desc: p.obs || '', highlights: [], colors: ['#FFF1D6', '#E30613'],
-          img: p.foto || '', sizes: [], note: '' };
+          priceLabel: p.precoLabel || '', desc: p.descricao || p.obs || '', highlights: p.selos || [], colors: ['#FFF1D6', '#E30613'],
+          img: p.foto || '', sizes: (p.tamanhos || []).map(function (t) { return [t[0], 'R$ ' + String(t[1]).replace('.', ',')]; }), note: p.nota || '' };
         items.push(novo); vistos[id] = true;
         var sec = document.querySelector('#' + secId + ' .grid');
         if (sec) {
