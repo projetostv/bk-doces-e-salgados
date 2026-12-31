@@ -1,0 +1,63 @@
+/* Catálogo vivo: produtos e fotos vêm da gestão (Supabase).
+   Se o banco não responder, o site usa o catálogo fixo do data.js. */
+(function () {
+  'use strict';
+  var URL_BANCO = 'https://bokhlfcelptvfergneae.supabase.co';
+  var CHAVE = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJva2hsZmNlbHB0dmZlcmduZWFlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2MzkyMzIsImV4cCI6MjExNDIxNTIzMn0.bg1LPF_sdWQcNCcw2pPuqqUe4IB5DAkqd8XvFvVZJVE';
+  var norm = function (s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); };
+  fetch(URL_BANCO + '/rest/v1/catalogo_publico?loja_slug=eq.bk-doces-e-salgados&select=catalogo', {
+    headers: { apikey: CHAVE, Authorization: 'Bearer ' + CHAVE }
+  }).then(function (r) { return r.ok ? r.json() : []; }).then(function (linhas) {
+    var catalogo = linhas && linhas[0] && linhas[0].catalogo;
+    if (!catalogo || !catalogo.length) return;
+    var items = window.BK_ITEMS || [];
+    var secoes = {};
+    (window.BK_SECTIONS || []).forEach(function (s) { secoes[norm(s.title)] = s.id; });
+    var vistos = {};
+    catalogo.forEach(function (p) {
+      var item = items.find(function (i) { return norm(i.name) === norm(p.nome); });
+      if (item) {
+        vistos[item.id] = true;
+        if (p.foto) item.img = p.foto;
+        if (p.precoLabel) item.priceLabel = p.precoLabel;
+        if (p.preco) item.price = p.preco;
+        var card = document.querySelector('[data-id="' + item.id + '"]');
+        if (card) {
+          var img = card.querySelector('.card-media img');
+          if (img && p.foto) img.src = p.foto;
+          var preco = card.querySelector('.card-price');
+          if (preco && p.precoLabel) preco.textContent = p.precoLabel;
+        }
+      } else {
+        // produto novo criado na gestão: entra na seção da categoria
+        var secId = secoes[norm(p.categoria)] || 'complementos';
+        var id = 'gestao-' + norm(p.nome).replace(/[^a-z0-9]+/g, '-');
+        var novo = { id: id, name: p.nome, section: secId, price: p.preco || 0,
+          priceLabel: p.precoLabel || '', desc: p.obs || '', highlights: [], colors: ['#FFF1D6', '#E30613'],
+          img: p.foto || '', sizes: [], note: '' };
+        items.push(novo); vistos[id] = true;
+        var sec = document.querySelector('#' + secId + ' .grid');
+        if (sec) {
+          var art = document.createElement('article');
+          art.className = 'card reveal in'; art.setAttribute('data-card', ''); art.setAttribute('data-id', id);
+          art.setAttribute('data-search', norm(p.nome + ' ' + (p.obs || '')));
+          art.innerHTML = '<button class="card-open" type="button" data-open="' + id + '">' +
+            '<span class="card-media">' + (p.foto ? '<img src="' + p.foto + '" alt="" loading="lazy">' : '') +
+            '<span class="card-price">' + (p.precoLabel || '') + '</span></span>' +
+            '<span class="card-body"><span class="card-name"></span><span class="card-desc"></span>' +
+            '<span class="card-cta">Ver detalhes →</span></span></button>';
+          art.querySelector('.card-name').textContent = p.nome;
+          art.querySelector('.card-desc').textContent = p.obs || '';
+          sec.appendChild(art); art.querySelector('[data-open]').addEventListener('click',function(){location.hash=id;window.dispatchEvent(new PopStateEvent('popstate'));});
+        }
+      }
+    });
+    // produto removido na gestão some do site
+    items.forEach(function (i) {
+      if (!vistos[i.id]) {
+        var card = document.querySelector('[data-id="' + i.id + '"]');
+        if (card) card.style.display = 'none';
+      }
+    });
+  }).catch(function () { /* site segue com o catálogo fixo */ });
+})();
