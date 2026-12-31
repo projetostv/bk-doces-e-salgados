@@ -5,7 +5,7 @@ window.BK_SECTIONS = [
     "kicker": "O centro da festa",
     "title": "Tortas personalizadas",
     "desc": "Do tema infantil ao bolo dourado dos 70 anos: você escolhe tamanho e sabor, a B&K monta do seu jeito.",
-    "cover": "assets/bolo-personalizado-andares.jpg",
+    "cover": "assets/item-torta-andares.jpg",
     "theme": "dark"
   },
   {
@@ -13,7 +13,7 @@ window.BK_SECTIONS = [
     "kicker": "Charme sem exagero",
     "title": "Naked & Bento",
     "desc": "Tortas naked e bentos divertidos para comemorar sem precisar de uma festa gigante.",
-    "cover": "assets/torta-naked-chocolate.jpg",
+    "cover": "assets/item-torta-naked-bento.jpg",
     "theme": "light"
   },
   {
@@ -21,7 +21,7 @@ window.BK_SECTIONS = [
     "kicker": "Festa resolvida",
     "title": "Kits de festa",
     "desc": "Torta, salgados, doces e cupcakes juntos, na medida da sua comemoração.",
-    "cover": "assets/cupcakes.jpg",
+    "cover": "assets/item-kit-20-pessoas.jpg",
     "theme": "red"
   },
   {
@@ -29,7 +29,7 @@ window.BK_SECTIONS = [
     "kicker": "No cento, como manda a festa",
     "title": "Salgados",
     "desc": "Fritos e de forno, em caixas caprichadas para aniversário, reunião ou coffee break.",
-    "cover": "assets/salgados-fritos.jpg",
+    "cover": "assets/item-salgados-fritos.jpg",
     "theme": "light"
   },
   {
@@ -37,7 +37,7 @@ window.BK_SECTIONS = [
     "kicker": "Para adoçar a mesa",
     "title": "Doces & trufas",
     "desc": "Docinhos e trufas no cento, com sabores clássicos que todo mundo reconhece.",
-    "cover": "assets/trufas-cento.jpg",
+    "cover": "assets/item-doces-trufas.jpg",
     "theme": "dark"
   },
   {
@@ -45,7 +45,7 @@ window.BK_SECTIONS = [
     "kicker": "Os queridinhos",
     "title": "Complementos",
     "desc": "Mini lanches e delícias avulsas para completar a mesa da sua festa.",
-    "cover": "assets/mini-hamburguer.jpg",
+    "cover": "assets/item-mini-hamburguer.jpg",
     "theme": "light"
   }
 ];
@@ -66,7 +66,7 @@ window.BK_ITEMS = [
       "#FFF1D6",
       "#E30613"
     ],
-    "img": "assets/bolo-personalizado-colorido.jpg",
+    "img": "assets/item-torta-personalizada.jpg",
     "sizes": [
       [
         "8 fatias",
@@ -115,7 +115,7 @@ window.BK_ITEMS = [
       "#FFE3EC",
       "#B3001B"
     ],
-    "img": "assets/bolo-personalizado-andares.jpg",
+    "img": "assets/item-torta-andares.jpg",
     "sizes": [
       [
         "40 fatias",
@@ -148,7 +148,7 @@ window.BK_ITEMS = [
       "#FFF6E9",
       "#7A3B12"
     ],
-    "img": "assets/torta-naked-chocolate.jpg",
+    "img": "assets/item-torta-naked-bento.jpg",
     "sizes": [
       [
         "16 fatias",
@@ -181,7 +181,7 @@ window.BK_ITEMS = [
       "#FFF1D6",
       "#E30613"
     ],
-    "img": "assets/torta-naked-chocolate.jpg",
+    "img": "assets/item-kit-16-pessoas.jpg",
     "sizes": [],
     "note": ""
   },
@@ -201,7 +201,7 @@ window.BK_ITEMS = [
       "#FFE9A8",
       "#B3001B"
     ],
-    "img": "assets/bolo-personalizado-dourado.jpg",
+    "img": "assets/item-kit-20-pessoas.jpg",
     "sizes": [],
     "note": ""
   },
@@ -221,7 +221,7 @@ window.BK_ITEMS = [
       "#E3F2FF",
       "#E30613"
     ],
-    "img": "assets/cupcakes.jpg",
+    "img": "assets/item-kit-mesversario.jpg",
     "sizes": [],
     "note": ""
   },
@@ -241,7 +241,7 @@ window.BK_ITEMS = [
       "#FFF1D6",
       "#D97706"
     ],
-    "img": "assets/salgados-fritos.jpg",
+    "img": "assets/item-salgados-fritos.jpg",
     "sizes": [],
     "note": "Encomendas com pelo menos 1 dia de antecedência."
   },
@@ -261,7 +261,7 @@ window.BK_ITEMS = [
       "#FFF6E9",
       "#92400E"
     ],
-    "img": "assets/salgados-forno.jpg",
+    "img": "assets/item-salgados-forno.jpg",
     "sizes": [],
     "note": "Encomendas com pelo menos 1 dia de antecedência."
   },
@@ -281,7 +281,7 @@ window.BK_ITEMS = [
       "#E0F2FE",
       "#7C2D12"
     ],
-    "img": "assets/trufas-cento.jpg",
+    "img": "assets/item-doces-trufas.jpg",
     "sizes": [],
     "note": "Encomendas com mínimo de 4 dias de antecedência."
   },
@@ -301,7 +301,7 @@ window.BK_ITEMS = [
       "#FFF6E9",
       "#E30613"
     ],
-    "img": "assets/mini-hamburguer.jpg",
+    "img": "assets/item-mini-hamburguer.jpg",
     "sizes": [],
     "note": ""
   },
@@ -321,7 +321,7 @@ window.BK_ITEMS = [
       "#FFF6E9",
       "#E30613"
     ],
-    "img": "assets/mini-dog.jpg",
+    "img": "assets/item-mini-dog.jpg",
     "sizes": [],
     "note": ""
   },
@@ -341,7 +341,7 @@ window.BK_ITEMS = [
       "#FFF6E9",
       "#E30613"
     ],
-    "img": "assets/mini-pizza.jpg",
+    "img": "assets/item-mini-pizza.jpg",
     "sizes": [],
     "note": ""
   },
@@ -361,7 +361,7 @@ window.BK_ITEMS = [
       "#FFF6E9",
       "#E30613"
     ],
-    "img": "assets/cupcakes.jpg",
+    "img": "assets/item-cupcake.jpg",
     "sizes": [],
     "note": ""
   },
@@ -381,7 +381,7 @@ window.BK_ITEMS = [
       "#FFF6E9",
       "#E30613"
     ],
-    "img": null,
+    "img": "assets/item-pirulito-chocolate.jpg",
     "sizes": [],
     "note": ""
   },
@@ -401,7 +401,7 @@ window.BK_ITEMS = [
       "#FFF6E9",
       "#E30613"
     ],
-    "img": "assets/brownie-caixeta.jpg",
+    "img": "assets/item-brownie-caixeta.jpg",
     "sizes": [],
     "note": ""
   },
@@ -421,7 +421,7 @@ window.BK_ITEMS = [
       "#FFF6E9",
       "#E30613"
     ],
-    "img": null,
+    "img": "assets/item-brownie-laco.jpg",
     "sizes": [],
     "note": ""
   },
@@ -441,7 +441,7 @@ window.BK_ITEMS = [
       "#FFF6E9",
       "#E30613"
     ],
-    "img": null,
+    "img": "assets/item-empadao-pequeno.jpg",
     "sizes": [],
     "note": ""
   },
@@ -461,7 +461,7 @@ window.BK_ITEMS = [
       "#FFF6E9",
       "#E30613"
     ],
-    "img": null,
+    "img": "assets/item-empadao-grande.jpg",
     "sizes": [],
     "note": ""
   }
