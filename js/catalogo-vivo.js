@@ -13,6 +13,32 @@
     var items = window.BK_ITEMS || [];
     var secoes = {};
     (window.BK_SECTIONS || []).forEach(function (s) { secoes[norm(s.title)] = s.id; });
+
+    function secaoDaCategoria(categoria) {
+      var id = secoes[norm(categoria)];
+      if (id && document.querySelector('#' + id + ' .grid')) return id;
+      // categoria nova digitada na gestão: cria a seção no site
+      id = 'cat-' + norm(categoria).replace(/[^a-z0-9]+/g, '-');
+      if (document.getElementById(id)) return id;
+      var sec = document.createElement('section');
+      sec.className = 'vitrine theme-light'; sec.id = id;
+      sec.setAttribute('data-section', '');
+      sec.innerHTML = '<div class="wrap"><div class="section-head reveal in">' +
+        '<div class="section-copy"><p class="kicker">Novidade da B&K</p><h2></h2></div></div>' +
+        '<div class="grid"></div></div>';
+      sec.querySelector('h2').textContent = categoria;
+      var complementos = document.getElementById('complementos');
+      if (complementos) complementos.parentNode.insertBefore(sec, complementos);
+      else document.querySelector('main').appendChild(sec);
+      document.querySelectorAll('.cat-bar, .categorias, nav').forEach(function (bar) {
+        var link = document.createElement('a');
+        link.href = '#' + id; link.setAttribute('data-cat', id);
+        link.textContent = categoria;
+        bar.appendChild(link);
+      });
+      secoes[norm(categoria)] = id;
+      return id;
+    }
     var vistos = {};
     catalogo.forEach(function (p) {
       var item = items.find(function (i) { return norm(i.name) === norm(p.nome); });
@@ -33,10 +59,15 @@
           if (img && p.foto) img.src = p.foto;
           var preco = card.querySelector('.card-price');
           if (preco && p.precoLabel) preco.textContent = p.precoLabel;
+          if (p.categoria) {
+            var destino = document.querySelector('#' + secaoDaCategoria(p.categoria) + ' .grid');
+            if (destino && card.parentNode !== destino) destino.appendChild(card);
+            item.section = secaoDaCategoria(p.categoria);
+          }
         }
       } else {
         // produto novo criado na gestão: entra na seção da categoria
-        var secId = secoes[norm(p.categoria)] || 'complementos';
+        var secId = secaoDaCategoria(p.categoria || 'Complementos');
         var id = 'gestao-' + norm(p.nome).replace(/[^a-z0-9]+/g, '-');
         var novo = { id: id, name: p.nome, section: secId, price: p.preco || 0,
           priceLabel: p.precoLabel || '', desc: p.descricao || p.obs || '', highlights: p.selos || [], colors: ['#FFF1D6', '#E30613'],
